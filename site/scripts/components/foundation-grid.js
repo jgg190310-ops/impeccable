@@ -16,8 +16,13 @@ export function initFoundationGrid() {
 		if (!data) return;
 		const showCount = source !== 'slop';
 
+		// Staircase drift amplitudes: each column scrolls at its own rate so
+		// the rail reads as objects at different depths (parallax.js binds
+		// these on wide pointers; the attributes are inert everywhere else).
+		const drift = [14, 30, 18, 34, 12, 26, 20];
+
 		container.innerHTML = data.map((dim, i) => `
-			<div class="foundation-column">
+			<div class="foundation-column" data-plx data-plx-mobile="off" data-plx-y="${drift[i % drift.length]}px,-${drift[i % drift.length]}px">
 				<div class="foundation-card">
 					<div class="foundation-card-viz">
 						${foundationAnimations[dim.area] || ''}

@@ -9,6 +9,7 @@ import { initCopyFeedback } from "./utils/copy-feedback.js";
 import { initSectionNav } from "./components/section-nav.js";
 import { initFoundationGrid } from "./components/foundation-grid.js";
 import { initLiveDemo, initGbarPageChat } from "./components/live-demo.js";
+import { initParallax } from "./effects/parallax.js";
 
 // ============================================
 // STATE
@@ -248,6 +249,8 @@ function init() {
 	initGlassTerminal();
 	initFrameworkViz();
 	initFoundationGrid();
+	// After the foundation grid renders so its data-plx columns are in the DOM.
+	initParallax();
 	initSectionNav();
 	initWhyTabs();
 	initLanguageTabs();

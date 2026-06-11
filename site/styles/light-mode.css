@@ -309,11 +309,7 @@ html.light .hero-rebuild {
   border-bottom-color: var(--ks-rule);
 }
 
-html.light .hero-rebuild-art {
-  background-image: url("/assets/neo-kinpaku/candidates/finalists/m-01-v2-01-light.png");
-  background-position: left center;
-  filter: saturate(1.12) contrast(1.04);
-}
+/* Hero art light swap lives on .hero-plx-art in home-parallax.css. */
 
 html.light .hero-rebuild-demo-shell {
   background: oklch(99% 0.008 95 / 0.92);
@@ -1741,7 +1737,7 @@ html.light .downloads-rebuild-card {
   box-shadow: 0 24px 60px oklch(25% 0.02 95 / 0.06);
 }
 
-html.light .downloads-rebuild-card::before {
+html.light .downloads-rebuild-seam {
   opacity: 0.72;
   mix-blend-mode: multiply;
 }

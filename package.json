@@ -74,7 +74,8 @@
     "release:cli": "node scripts/release.mjs cli",
     "release:ext": "node scripts/release.mjs extension",
     "screenshot": "bun run scripts/screenshot-antipatterns.js",
-    "og-image": "bun run scripts/generate-og-image.js"
+    "og-image": "bun run scripts/generate-og-image.js",
+    "parallax-assets": "node scripts/gen-parallax-assets.mjs"
   },
   "dependencies": {
     "css-select": "^7.0.0",

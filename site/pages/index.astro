@@ -7,6 +7,7 @@ import '../styles/main.css';
 import '../styles/sub-pages.css';
 import '../styles/home-kinpaku.css';
 import '../styles/home-rebuild.css';
+import '../styles/home-parallax.css';
 import '../styles/testimonials.css';
 
 // Hero background candidates: pulled from /design-system's candidate folders
@@ -52,9 +53,23 @@ import '../styles/testimonials.css';
 <Fragment slot="after-header">
   <!-- 1. HERO -->
   <section id="hero" class="hero-rebuild">
-    <div class="hero-rebuild-art" aria-hidden="true"></div>
+    <!-- Depth stack: three plates of the same art world at different depths,
+         scrubbed by scroll and drifted by the pointer (parallax.js). -->
+    <div class="hero-plx" aria-hidden="true" data-depth-scene>
+      <div class="hero-plx-layer hero-plx-layer--art" data-plx data-plx-target="#hero" data-plx-anchor="exit" data-plx-y="0%,14%" data-plx-scale="1.04,1.14">
+        <div class="hero-plx-inner hero-plx-art" data-depth="0.45"></div>
+      </div>
+      <div class="hero-plx-layer hero-plx-layer--field" data-plx data-plx-target="#hero" data-plx-anchor="exit" data-plx-y="0%,7%">
+        <div class="hero-plx-inner hero-plx-field" data-depth="-0.7"></div>
+      </div>
+      <div class="hero-plx-layer hero-plx-layer--dust" data-plx data-plx-target="#hero" data-plx-anchor="exit" data-plx-y="0%,-16%">
+        <div class="hero-plx-inner hero-plx-dust" data-depth="-1.3"></div>
+      </div>
+      <div class="hero-plx-glint"></div>
+      <div class="hero-plx-veil"></div>
+    </div>
     <div class="hero-rebuild-container">
-      <div class="hero-rebuild-left">
+      <div class="hero-rebuild-left" data-plx data-plx-mobile="off" data-plx-target="#hero" data-plx-anchor="exit" data-plx-y="0px,110px" data-plx-opacity="1,0.3">
         <h1 class="hero-rebuild-title">The missing design<br>vocabulary for agents.</h1>
 
         <p class="hero-rebuild-body">
@@ -87,7 +102,7 @@ import '../styles/testimonials.css';
         </div>
       </div>
 
-      <div class="hero-rebuild-right">
+      <div class="hero-rebuild-right" data-plx data-plx-mobile="off" data-plx-target="#hero" data-plx-anchor="exit" data-plx-y="0px,64px" data-plx-opacity="1,0.5">
         <!-- Live Mode loop: starts on the AI-slop card, picks it, and cycles
              three refined variants. Driven by live-demo.js (#live-demo). -->
         <div class="live-demo hero-live-demo" id="live-demo" aria-label="Live Mode interactive demo loop">
@@ -249,7 +264,7 @@ import '../styles/testimonials.css';
 
     <!-- 02. CATCH THE SLOP - Anti-pattern detector teaser -->
     <section class="slop-teaser-section" id="slop" aria-labelledby="slop-teaser-title">
-      <div class="slop-teaser-head">
+      <div class="slop-teaser-head" data-reveal>
         <h2 id="slop-teaser-title" class="slop-teaser-title">Desloppification</h2>
         <p class="slop-teaser-body">
           Impeccable strips the AI slop tells and bad defaults out of every design discipline, from type to motion to copy. A skill can't make the model a better designer; it can clear the reflexes that make its output look generated.
@@ -294,8 +309,14 @@ import '../styles/testimonials.css';
          /live-mode page; the homepage hero's auto-playing demo is the
          in-place proof.) -->
 
+    <!-- Chapter divider: a horizon of gold dust drifting at its own rate. -->
+    <div class="seam-band seam-band--dust" aria-hidden="true">
+      <div class="seam-band-art" data-plx data-plx-y="-9%,9%"></div>
+    </div>
+
     <!-- 02. THE LANGUAGE - Commands vocabulary + demos -->
     <section class="language-section" id="language">
+      <div class="language-plx-field" aria-hidden="true" data-plx data-plx-y="-5%,5%"></div>
       <div id="solution" style="height:0;overflow:hidden;visibility:hidden"></div>
       <div class="section-header" data-reveal>
         <h2 class="section-title">The Language</h2>
@@ -335,14 +356,14 @@ import '../styles/testimonials.css';
          .why-visual--*) with the old carousel; only the outer chrome
          changed. -->
     <section class="why-section" id="why">
-      <div class="why-content" data-reveal>
-        <div class="section-header">
+      <div class="why-content">
+        <div class="section-header" data-reveal>
           <h2 class="section-title">Ready to drop in</h2>
         </div>
 
         <div class="ks-bento why-bento">
           <!-- T1: hero, wide. Respects your design system. -->
-          <article class="ks-bento-tile ks-bento-tile--span-8" id="why-respects">
+          <article class="ks-bento-tile ks-bento-tile--span-8" id="why-respects" data-reveal data-plx data-plx-mobile="off" data-plx-y="10px,-10px">
             <span class="ks-bento-num" data-color="kinpaku">01</span>
             <h3 class="why-panel-title">Respects your design system.</h3>
             <p class="why-panel-body">Inherits your tokens, components, and conventions instead of overwriting them. New work fits the system, not the model's defaults.</p>
@@ -370,7 +391,7 @@ import '../styles/testimonials.css';
           </article>
 
           <!-- T2: narrow. Real product context. -->
-          <article class="ks-bento-tile ks-bento-tile--span-4" id="why-product">
+          <article class="ks-bento-tile ks-bento-tile--span-4" id="why-product" data-reveal data-plx data-plx-mobile="off" data-plx-y="26px,-26px">
             <span class="ks-bento-num" data-color="patina">02</span>
             <h3 class="why-panel-title">Real product context.</h3>
             <p class="why-panel-body">Captures the brief once, in <code>PRODUCT.md</code>. Every command reads it before designing.</p>
@@ -404,7 +425,7 @@ import '../styles/testimonials.css';
 
           <!-- T3: narrow. DESIGN.md travels. Restored from the parked panel
                at site/_parked/the-case.astro. -->
-          <article class="ks-bento-tile ks-bento-tile--span-4" id="why-designmd">
+          <article class="ks-bento-tile ks-bento-tile--span-4" id="why-designmd" data-reveal data-plx data-plx-mobile="off" data-plx-y="18px,-18px">
             <span class="ks-bento-num" data-color="kinpaku">03</span>
             <h3 class="why-panel-title">Travels as DESIGN.md.</h3>
             <p class="why-panel-body"><code>/impeccable document</code> writes one in the <a href="https://stitch.withgoogle.com/docs/design-md/overview/" target="_blank" rel="noopener">Google Stitch format</a>. Your visual system becomes portable.</p>
@@ -452,7 +473,7 @@ import '../styles/testimonials.css';
           </article>
 
           <!-- T4: wide. Tuned to the agent you use. -->
-          <article class="ks-bento-tile ks-bento-tile--span-8 why-panel--vizfirst" id="why-tuned">
+          <article class="ks-bento-tile ks-bento-tile--span-8 why-panel--vizfirst" id="why-tuned" data-reveal data-plx data-plx-mobile="off" data-plx-y="12px,-12px">
             <span class="ks-bento-num" data-color="patina">04</span>
             <h3 class="why-panel-title">Tuned to the agent you actually use.</h3>
             <p class="why-panel-body">Plays to each agent's strengths and around its weaknesses. Below: Codex used image generation to draft Neo Mirai before <code>/impeccable craft</code> turned it into shipped code.</p>
@@ -480,7 +501,7 @@ import '../styles/testimonials.css';
           </article>
 
           <!-- T5: medium. Brand vs Product registers. -->
-          <article class="ks-bento-tile ks-bento-tile--span-6" id="why-registers">
+          <article class="ks-bento-tile ks-bento-tile--span-6" id="why-registers" data-reveal data-plx data-plx-mobile="off" data-plx-y="22px,-22px">
             <span class="ks-bento-num" data-color="kinpaku">05</span>
             <h3 class="why-panel-title">Brand work is not product UI.</h3>
             <p class="why-panel-body">A landing page and a dashboard play by different rules. Impeccable runs in two registers, <em>brand</em> or <em>product</em>, and every command knows which.</p>
@@ -504,7 +525,7 @@ import '../styles/testimonials.css';
           </article>
 
           <!-- T6: medium. CI/CD-ready. -->
-          <article class="ks-bento-tile ks-bento-tile--span-6" id="why-ci">
+          <article class="ks-bento-tile ks-bento-tile--span-6" id="why-ci" data-reveal data-plx data-plx-mobile="off" data-plx-y="14px,-14px">
             <span class="ks-bento-num" data-color="patina">06</span>
             <h3 class="why-panel-title">Block slop before it ships.</h3>
             <p class="why-panel-body">A detector you can wire into PR checks. 41 deterministic rules, no LLM, exit codes the build can read.</p>
@@ -527,7 +548,7 @@ import '../styles/testimonials.css';
 
           <!-- T7: wide. Live Mode showcase. The old standalone "Design in
                production" section collapsed into this bento beat. -->
-          <article class="ks-bento-tile ks-bento-tile--span-8" id="why-live">
+          <article class="ks-bento-tile ks-bento-tile--span-8" id="why-live" data-reveal data-plx data-plx-mobile="off" data-plx-y="10px,-10px">
             <span class="ks-bento-num" data-color="kinpaku">07</span>
             <h3 class="why-panel-title">Iterate in your live app. <span class="why-panel-badge">BETA</span></h3>
             <p class="why-panel-body">Pick any element in your running dev server, leave a comment or a stroke, hit Go. Three production-quality variants swap in via your framework's HMR.</p>
@@ -558,7 +579,7 @@ import '../styles/testimonials.css';
 
           <!-- T8: narrow. Accept writes to source. Pairs with T7 as the
                "writes back" beat that separates Live Mode from a mock. -->
-          <article class="ks-bento-tile ks-bento-tile--span-4" id="why-writes">
+          <article class="ks-bento-tile ks-bento-tile--span-4" id="why-writes" data-reveal data-plx data-plx-mobile="off" data-plx-y="24px,-24px">
             <span class="ks-bento-num" data-color="patina">08</span>
             <h3 class="why-panel-title">Accept writes to source.</h3>
             <p class="why-panel-body">Variants land in your real file as an ordinary edit, not a throwaway mock. A diff you can review, commit, or undo.</p>
@@ -583,10 +604,17 @@ import '../styles/testimonials.css';
       </div>
     </section>
 
+    <!-- Chapter divider: raw kinpaku leaf crossing the lacquer, patina edge
+         foreshadowing the footer's oxidation signature. -->
+    <div class="seam-band seam-band--leaf" aria-hidden="true">
+      <div class="seam-band-art" data-plx data-plx-y="-8%,8%"></div>
+    </div>
+
     <!-- 06. GET STARTED -->
     <section class="downloads-rebuild" id="downloads" aria-labelledby="downloads-title">
-      <div class="downloads-rebuild-card">
-      <div class="downloads-rebuild-head">
+      <div class="downloads-rebuild-card" data-plx data-plx-mobile="off" data-plx-anchor="enter" data-plx-y="48px,0px">
+      <div class="downloads-rebuild-seam" aria-hidden="true" data-plx data-plx-y="4%,-4%"></div>
+      <div class="downloads-rebuild-head" data-reveal>
         <h2 id="downloads-title" class="downloads-rebuild-title">Get started</h2>
       </div>
 

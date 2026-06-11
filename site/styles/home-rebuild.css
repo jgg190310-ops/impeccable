@@ -57,14 +57,8 @@
 /* The wide-viewport seam treatment is light-only and lives in light-mode.css.
    Dark mode needs none: the cream nav text reads fine over the darker seam. */
 
-.hero-rebuild-art {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    url("/assets/neo-kinpaku/candidates/finalists/m-01-v2-01.png") center / cover no-repeat;
-  filter: saturate(1.2) contrast(1.08);
-}
+/* The hero art is a three-plate depth stack now (.hero-plx in
+   home-parallax.css); the old single .hero-rebuild-art plate is gone. */
 
 /* Mirror .site-content's container math so the hero text aligns horizontally
    with every other section's content edge. */
@@ -590,27 +584,9 @@
   overflow: hidden;
 }
 
-/* Oxidation edge accent — moved here from the footer. Full-bleed on the
-   right, full opacity (much more glorious than the 0.6 it carried in the
-   footer). Content gets dedicated padding-right via --card-accent-w above,
-   so the accent and the content never overlap. */
-.downloads-rebuild-card::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: var(--card-accent-w);
-  height: 100%;
-  /* `cover` instead of `contain` so the image fills the card's full height —
-     the source PNG is 1:2 but the card aspect is more like 1:5, so `contain`
-     bottom-anchored a half-height render. Right-anchored, vertically centered
-     overflow goes off the left edge (the gold streak lives on the right side
-     of the image, so cropping there is fine). */
-  background: url("/assets/neo-kinpaku/oxidation-edge-accent.png") right center / cover no-repeat;
-  opacity: 1;
-  pointer-events: none;
-  z-index: 0;
-}
+/* Oxidation edge accent — a real element now (.downloads-rebuild-seam in
+   home-parallax.css) so the scroll engine can drift it inside the card.
+   Content padding-right via --card-accent-w above still reserves its lane. */
 
 /* Make sure the inner content stacks above the accent. */
 .downloads-rebuild-card > * {
@@ -624,7 +600,7 @@
   .downloads-rebuild-card {
     padding: 64px 40px;
   }
-  .downloads-rebuild-card::before { display: none; }
+  .downloads-rebuild-seam { display: none; }
 }
 
 .downloads-rebuild-head {
